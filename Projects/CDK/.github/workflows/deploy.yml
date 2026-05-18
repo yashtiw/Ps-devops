@@ -1,0 +1,40 @@
+name: Deploy AWS CDK Infrastructure
+
+on:
+  push:
+    branches:
+      - main # Triggers the deployment every time you push to the main branch
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Pull down the code from GitHub
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Setup Node.js environment
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 3. Authenticate with AWS using your GitHub Secrets
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: 'us-east-1' # Replace with your team's assigned region
+
+      # 4. Install project dependencies
+      - name: Install dependencies
+        run: npm install
+
+      # 5. Globally install AWS CDK in the GitHub runner
+      - name: Install AWS CDK
+        run: npm install -g aws-cdk
+
+      # 6. Synthesize and Deploy automatically
+      - name: CDK Deploy
+        run: cdk deploy --require-approval never
