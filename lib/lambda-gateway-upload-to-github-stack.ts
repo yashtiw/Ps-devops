@@ -8,7 +8,7 @@ export class LambdaGatewayStack extends cdk.Stack {
     super(scope, id, props);
 
     const helloLambda = new lambda.Function(this, 'HelloHandler', {
-      runtime: lambda.Runtime.NODEJS_18_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       code: lambda.Code.fromAsset('lambda'),
       handler: 'index.handler',
       memorySize: 256,
