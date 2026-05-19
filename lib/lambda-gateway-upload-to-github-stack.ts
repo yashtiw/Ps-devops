@@ -1,25 +1,22 @@
 import * as cdk from 'aws-cdk-lib';
-import { Construct } from 'constructs';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as apigateway from 'aws-cdk-lib/aws-apigateway';
+import { Construct } from 'constructs';
 
 export class LambdaGatewayStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
 
-    const helloLambda = new lambda.Function(this, 'HelloHandler', {
-      runtime: lambda.Runtime.NODEJS_24_X,
-      code: lambda.Code.fromAsset('lambda'),
-      handler: 'index.handler',
-      memorySize: 256,
-      timeout: cdk.Duration.seconds(10),
+    // 1. Define your Lambda function using the Node.js 24 runtime
+    const agentLambda = new lambda.Function(this, 'FreshAgentLambda', {
+      runtime: (lambda.Runtime as any).NODEJS_24_X || new lambda.Runtime('nodejs24.x', lambda.RuntimeFamily.NODEJS),
+      code: lambda.Code.fromAsset('.'),
+      handler: 'src/handlers/lambda.handler',
     });
 
-    new apigateway.LambdaRestApi(this, 'ApiGateway', {
-      handler: helloLambda,
-      proxy: true,
-      restApiName: 'LambdaGatewayApi',
-      description: 'API Gateway endpoint for the Lambda function',
+    // 2. Connect it to an API Gateway REST API
+    new apigateway.LambdaRestApi(this, 'FreshAgentApi', {
+      handler: agentLambda,
     });
   }
 }
