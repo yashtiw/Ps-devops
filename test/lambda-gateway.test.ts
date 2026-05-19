@@ -8,7 +8,7 @@ test('Verify Fresh Agent Infrastructure Setup on Node 24', () => {
   const template = Template.fromStack(stack);
 
   template.hasResourceProperties('AWS::Lambda::Function', {
-    Handler: 'src/handlers/lambda.handler',
+    Handler: 'handlers/lambda.handler', // Updated path match
     Runtime: 'nodejs24.x'
   });
 
