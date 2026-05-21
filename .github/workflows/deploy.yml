@@ -35,6 +35,10 @@ jobs:
       - name: Install AWS CDK
         run: npm install -g aws-cdk
 
-      # 6. Synthesize and Deploy automatically
+      # 6. RUN YOUR JEST TEST CASES HERE IN THE CLOUD RUNNER
+      - name: Run Unit Tests
+        run: npm test
+
+      # 7. Synthesize and Deploy automatically
       - name: CDK Deploy
         run: cdk deploy --require-approval never
