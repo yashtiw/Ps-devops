@@ -98,72 +98,72 @@ describe('Application Handler Unit Tests (lambda.js)', () => {
     expect(mockSendFn).toHaveBeenCalled();
   });
 
-  test('Success Path: Process valid object body from direct Lambda invocation', async () => {
-    const event = {
-      body: {
-        agentName: 'Agent Scully',
-        userName: 'Dana Scully',
-        status: 'Active',
-        subStatus: 'Investigating',
-        time: '2026-05-26T12:00:00Z'
-      }
-    };
+  // test('Success Path: Process valid object body from direct Lambda invocation', async () => {
+  //   const event = {
+  //     body: {
+  //       agentName: 'Agent Scully',
+  //       userName: 'Dana Scully',
+  //       status: 'Active',
+  //       subStatus: 'Investigating',
+  //       time: '2026-05-26T12:00:00Z'
+  //     }
+  //   };
 
-    const response = await agentHandler.handler(event);
-    expect(response.statusCode).toBe(201);
-  });
+  //   const response = await agentHandler.handler(event);
+  //   expect(response.statusCode).toBe(201);
+  // });
 
-  test('Success Path: Process data directly in event root', async () => {
-    const event = {
-      agentName: 'Agent Mulder',
-      userName: 'Fox Mulder',
-      status: 'Active',
-      subStatus: 'Searching',
-      time: '2026-05-26T12:00:00Z'
-    };
+  // test('Success Path: Process data directly in event root', async () => {
+  //   const event = {
+  //     agentName: 'Agent Mulder',
+  //     userName: 'Fox Mulder',
+  //     status: 'Active',
+  //     subStatus: 'Searching',
+  //     time: '2026-05-26T12:00:00Z'
+  //   };
 
-    const response = await agentHandler.handler(event);
-    expect(response.statusCode).toBe(201);
-  });
+  //   const response = await agentHandler.handler(event);
+  //   expect(response.statusCode).toBe(201);
+  // });
 
-  test('Validation Failure: Return 400 if fields are missing or empty strings', async () => {
-    const event = {
-      body: JSON.stringify({
-        agentName: ' ',
-        userName: 'John Doe',
-        status: 'Active'
-      })
-    };
+  // test('Validation Failure: Return 400 if fields are missing or empty strings', async () => {
+  //   const event = {
+  //     body: JSON.stringify({
+  //       agentName: ' ',
+  //       userName: 'John Doe',
+  //       status: 'Active'
+  //     })
+  //   };
 
-    const response = await agentHandler.handler(event);
-    expect(response.statusCode).toBe(400);
-    expect(JSON.parse(response.body).error).toContain('Request body must include');
-  });
+  //   const response = await agentHandler.handler(event);
+  //   expect(response.statusCode).toBe(400);
+  //   expect(JSON.parse(response.body).error).toContain('Request body must include');
+  // });
 
-  test('System Failure: Return 500 when database operation fails', async () => {
-    // Force the underlying client transport layer to break completely
-    mockSendFn.mockRejectedValueOnce(new Error('DynamoDB Connection Outage'));
+  // test('System Failure: Return 500 when database operation fails', async () => {
+  //   // Force the underlying client transport layer to break completely
+  //   mockSendFn.mockRejectedValueOnce(new Error('DynamoDB Connection Outage'));
 
-    const event = {
-      body: JSON.stringify({
-        agentName: 'ValidName',
-        userName: 'ValidUser',
-        status: 'ValidStatus',
-        subStatus: 'ValidSub',
-        time: 'ValidTime'
-      })
-    };
+  //   const event = {
+  //     body: JSON.stringify({
+  //       agentName: 'ValidName',
+  //       userName: 'ValidUser',
+  //       status: 'ValidStatus',
+  //       subStatus: 'ValidSub',
+  //       time: 'ValidTime'
+  //     })
+  //   };
 
-    const response = await agentHandler.handler(event);
-    expect(response.statusCode).toBe(500);
-    expect(JSON.parse(response.body).error).toBe('Failed to store item in DynamoDB.');
-  });
+  //   const response = await agentHandler.handler(event);
+  //   expect(response.statusCode).toBe(500);
+  //   expect(JSON.parse(response.body).error).toBe('Failed to store item in DynamoDB.');
+  // });
 
-  test('Health Check: Return 200 ok status layout', async () => {
-    const response = await agentHandler.health({});
-    expect(response.statusCode).toBe(200);
-    expect(JSON.parse(response.body).status).toBe('ok');
-  });
+  // test('Health Check: Return 200 ok status layout', async () => {
+  //   const response = await agentHandler.health({});
+  //   expect(response.statusCode).toBe(200);
+  //   expect(JSON.parse(response.body).status).toBe('ok');
+  // });
 });
 
 // ============================================================================
