@@ -1,0 +1,21 @@
+{
+  "devDependencies": {
+    "axios": "^1.17.0",
+    "chai": "^6.2.2",
+    "mocha": "^11.7.6",
+    "nyc": "^18.0.0",
+    "proxyquire": "^2.1.3",
+    "rewire": "^9.0.1",
+    "sinon": "^22.0.0"
+  },
+  "scripts": {
+    "test": "mocha 'test/**/*.test.js' --exit",
+    "test:watch": "mocha 'test/**/*.test.js' --watch",
+    "coverage": "nyc mocha 'test/**/*.test.js' --exit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-lambda": "^3.1066.0",
+    "html-to-text": "^10.0.0",
+    "node-html-markdown": "^2.0.0"
+  }
+}
